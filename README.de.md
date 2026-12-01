@@ -48,6 +48,24 @@ await showHello(document.getElementById('hello')!, (url) => fetch(url));
 
 Die Seite zeigt `Hello from cars-origin-client` und die Zeilen des Masters.
 
+Die Kataloge des Masters zeigen und, nach einem Klick, die Autos eines
+Katalogs:
+
+```ts
+import { showCatalogs } from '@cars-world/cars-origin-client';
+
+await showCatalogs(
+  document.getElementById('catalogs')!,
+  document.getElementById('cars')!,
+  (url) => fetch(url),
+);
+```
+
+Die Seite fragt `api/preview/catalogs` und
+`api/preview/catalogs/<id>/cars` ihres Masters ab und zeigt sie als
+Tabellen: Hersteller, Katalog, Modelljahr und Anzahl der Autos; dann Auto,
+Marke, Modell, Karosserie, Kraftstoff, kW und Preis.
+
 ### Container
 
 Das Image in der Registry `crcars` bauen, getaggt mit der Version:

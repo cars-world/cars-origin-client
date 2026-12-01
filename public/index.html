@@ -9,20 +9,46 @@ found in the LICENSE file in the root of this package.
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1" />
     <title>cars-origin-client</title>
     <style>
       body {
         font-family: system-ui, sans-serif;
         margin: 2rem;
       }
+      table {
+        border-collapse: collapse;
+        margin-bottom: 1.5rem;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #ccc;
+        padding: 0.3rem 0.8rem;
+        text-align: left;
+      }
+      #catalogs tbody tr {
+        cursor: pointer;
+      }
+      #catalogs tbody tr:hover {
+        background: #eef3fb;
+      }
     </style>
   </head>
   <body>
     <main id="hello"><p>Loading …</p></main>
+    <section id="catalogs"></section>
+    <section id="cars"></section>
     <script type="module">
-      import { showHello } from './cars-origin-client.js';
-      showHello(document.getElementById('hello'), (url) => fetch(url));
+      import { showCatalogs, showHello } from './cars-origin-client.js';
+      const get = (url) => fetch(url);
+      showHello(document.getElementById('hello'), get);
+      showCatalogs(
+        document.getElementById('catalogs'),
+        document.getElementById('cars'),
+        get,
+      );
     </script>
   </body>
 </html>

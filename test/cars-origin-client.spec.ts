@@ -40,10 +40,7 @@ describe('helloLines()', () => {
   });
 
   it('says so when the master answers an error', async () => {
-    expect(await helloLines(answering({}, false))).toEqual([
-      uiHello,
-      noMaster,
-    ]);
+    expect(await helloLines(answering({}, false))).toEqual([uiHello, noMaster]);
   });
 
   it('says so when the master cannot be reached', async () => {
