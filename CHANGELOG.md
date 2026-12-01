@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `deploy.yaml` grants `packages: read`, which the workflow `build` of
+  `cars-deployment` asks for; without it GitHub does not start the run
 - Rebuild the image on the current Alpine packages: `libxml2`
   2.13.9-r5 fixes seven high findings of 2.13.9-r2
 - The image is based on `nginx-unprivileged:1.30-alpine`, the stable

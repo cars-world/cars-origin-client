@@ -18,6 +18,9 @@ on:
 permissions:
   id-token: write
   contents: read
+  # The workflow build may read packages; a called workflow gets no more
+  # rights than its caller grants
+  packages: read
 
 jobs:
   deploy:
