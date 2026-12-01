@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Rebuild the image on the current Alpine packages: `libxml2`
+  2.13.9-r5 fixes seven high findings of 2.13.9-r2
 - The image is based on `nginx-unprivileged:1.30-alpine`, the stable
   series, and upgrades its Alpine packages while building: no high or
   critical findings with a fix
