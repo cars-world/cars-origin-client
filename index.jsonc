@@ -6,12 +6,12 @@
 
 {
   "name": "@cars-world/cars-origin-client",
-  "summary": "Client website of the origin side of the cars example app, where catalogs are captured originally: a static page that shows its own hello line and the lines of /api/hello; served by nginx in a container in the stages dev, test and prod, which forwards /api to the master of its side.",
+  "summary": "Client website of the origin side of the cars example app, where catalogs are captured originally: a static page that shows its own hello line, the lines of /api/hello, and the catalogs and cars of /api/preview/catalogs as tables; served by nginx in a container in the stages dev, test and prod, which forwards /api to the master of its side.",
   "domain": ["static page in the browser; later syncs with the master of its side and ships as an Electron app", "container cars-origin-client, nginx, uid 1000, port 8080, GET /health"],
   "interfaces": {
     "uses": {
       "cars-deployment": "the reusable workflow build: deploys the image of origin-client to dev on a push to main",
-      "cars-origin-master": "GET /api/hello over HTTP at MASTER_URL; the page asks api/hello relative to its own path",
+      "cars-origin-master": "GET /api/hello, /api/preview/catalogs[/<id>/cars] over HTTP at MASTER_URL; the page asks api/hello relative to its own path",
     },
     "usedBy": {},
   },

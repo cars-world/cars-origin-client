@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Show the catalogs of the master and, on a click, the cars of one:
+  `showCatalogs`, `showCars`, `loadCatalogs`, `loadCars` over
+  `api/preview/catalogs`
 - `deploy.yaml` grants `packages: read`, which the workflow `build` of
   `cars-deployment` asks for; without it GitHub does not start the run
 - Rebuild the image on the current Alpine packages: `libxml2`
