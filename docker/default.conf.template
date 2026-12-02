@@ -24,7 +24,10 @@ server {
     proxy_pass $master;
   }
 
+  # The page and its script are revalidated on every load, so a new
+  # version reaches the browser right after a rollout
   location / {
+    add_header Cache-Control "no-cache" always;
     try_files $uri /index.html;
   }
 }

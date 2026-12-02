@@ -14,11 +14,14 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm exec vite build
 
-# The stable series of nginx; apk upgrade picks up fixes of Alpine published
-# after the base image
-FROM nginxinc/nginx-unprivileged:1.30-alpine
-USER root
-RUN apk upgrade --no-cache
+# The stable series of the official nginx image; apk upgrade picks up fixes
+# of Alpine published after the base image. nginx runs as uid 1000: no user
+# directive, the pid file in /tmp, the default site on port 80 removed.
+FROM nginx:1.30-alpine
+RUN apk upgrade --no-cache \
+  && sed -i '/^user /d' /etc/nginx/nginx.conf \
+  && sed -i 's,^pid .*;,pid /tmp/nginx.pid;,' /etc/nginx/nginx.conf \
+  && rm /etc/nginx/conf.d/default.conf
 COPY docker/default.conf.template /etc/nginx/templates/default.conf.template
 COPY public/index.html /usr/share/nginx/html/index.html
 COPY --from=build /app/dist/cars-origin-client.js /usr/share/nginx/html/
