@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- The image is based on the official `nginx:1.30-alpine` (nginx 1.30.8)
+  instead of `nginx-unprivileged`, which has no build with the fixes of
+  nginx 1.30.7 yet; nginx still runs as uid 1000 on port 8080
+- nginx sends `Cache-Control: no-cache` for the page and its script, so a
+  browser loads a new version right after a rollout
+
 - Show the catalogs of the master and, on a click, the cars of one:
   `showCatalogs`, `showCars`, `loadCatalogs`, `loadCars` over
   `api/preview/catalogs`
